@@ -163,6 +163,8 @@ body { font-family:'Inter', system-ui, -apple-system, sans-serif; -webkit-font-s
 
 /* subtle vignette for cinematic */
 .cinematic-active::after { content:''; position:fixed; inset:0; z-index:1; pointer-events:none; background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.35) 100%); }
+body.no-shader .cinematic-active::after { display:none; }
+body.no-shader #cinematicOverlay.show { opacity:0 !important; }
 
 
 
@@ -912,13 +914,39 @@ body { font-family:'Inter', system-ui, -apple-system, sans-serif; -webkit-font-s
 
     <!-- RIGHT BUILDER PANEL -->
     <aside id="rightPanel" class="xl:w-[50%] xl:max-w-[560px] w-full bg-[#0b0b0e]/5 xl:border-l border-white/[0.03] backdrop-blur-2xl flex flex-col xl:h-screen">
-      <div class="px-5 sm:px-6 py-4 border-b border-white/[0.03] flex items-center justify-between sticky top-0 bg-[#0b0b0e]/5 backdrop-blur z-10">
+      <div class="pl-5 sm:pl-6 pr-7 sm:pr-8 py-4 border-b border-white/[0.03] flex items-center justify-between sticky top-0 bg-[#0b0b0e]/5 backdrop-blur z-10" style="padding-right:32px;">
         <h2 class="text-[13px] font-semibold tracking-[0.18em] text-zinc-400">PRAYER BUILDER</h2>
-        <div class="flex items-center gap-2">
-          <button id="refreshBtn" class="text-[12px] px-3 py-1.5 rounded-lg bg-[var(--accent)]/15 hover:bg-[var(--accent)]/25 border border-[var(--accent)]/30 text-[#d4a55f] transition active:scale-95" title="Refresh library and reload embedded audio">↻ Refresh</button>
-          <button id="purgeBtn" class="text-[12px] px-3 py-1.5 rounded-lg bg-red-900/30 hover:bg-red-800/40 border border-red-700/40 text-red-300 transition active:scale-95" title="Delete all embedded audio from browser cache">🗑 Purge Cache</button>
-          <button id="lockBtn" class="text-[12px] px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/10 border border-white/10 transition active:scale-95" title="Lock configuration">🔒 Lock</button>
-          <button id="widgetToggle" class="text-[12px] px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/10 border border-white/10 transition active:scale-95">Widget Mode</button>
+        <div class="relative">
+          <button id="settingsBtn" class="text-[14px] px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/10 border border-white/10 transition active:scale-95"> <span style="color:#ffffff;font-weight:400;">⚙ Settings</span></button>
+          <div id="settingsMenu" class="hidden absolute right-3 top-full mt-2 w-[320px] h-[320px] rounded-2xl bg-[#121214]/95 backdrop-blur-2xl border border-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.6)] p-2 z-20" style="right:16px;width:320px;height:320px;max-height:80vh;overflow-y:auto;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <button id="refreshBtn" class="text-[12px] px-3 py-2 rounded-xl bg-[var(--accent)]/15 hover:bg-[var(--accent)]/25 border border-[var(--accent)]/30 text-[#d4a55f] transition active:scale-95" style="font-size:11px;padding:6px 8px;border-radius:999px;text-align:center;color:#d4a55f;" title="Refresh library and reload embedded audio">↻ Refresh</button>
+              <button id="purgeBtn" class="text-[12px] px-3 py-2 rounded-xl bg-red-900/30 hover:bg-red-800/40 border border-red-700/40 text-red-300 transition active:scale-95" style="font-size:11px;padding:6px 8px;border-radius:999px;text-align:center;color:#d4a55f;" title="Delete all embedded audio from browser cache">🗑 Purge Cache</button>
+              <button id="lockBtn" class="text-[12px] px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/10 transition active:scale-95" style="font-size:11px;padding:6px 8px;border-radius:999px;text-align:center;color:#d4a55f;" title="Lock configuration">🔒 Lock</button>
+              <button id="widgetToggle" class="text-[12px] px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/10 transition active:scale-95" style="font-size:11px;padding:6px 8px;border-radius:999px;text-align:center;color:#d4a55f;">Widget Mode</button>
+            </div>
+            <div class="flex items-center justify-between mt-1.5 px-3 py-2 rounded-xl bg-white/[0.04] border border-white/10">
+              <div>
+                <div class="text-[12px] font-medium text-white">Shader</div>
+                <div class="text-[11px] text-zinc-400">Screen shade &amp; vignette</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0 ml-2">
+                <input type="checkbox" id="shaderChk" class="sr-only peer" checked>
+                <div class="w-11 h-6 bg-zinc-700 rounded-full peer peer-checked:bg-[var(--accent)] transition"></div>
+                <div class="absolute left-[2px] top-[2px] w-5 h-5 bg-white rounded-full transition peer-checked:translate-x-5"></div>
+              </label>
+            </div>
+            <div class="border-t border-white/10 mt-2 pt-2">
+              <div class="text-[11px] uppercase tracking-widest text-zinc-400 px-3 pt-1 pb-1">Save / Load</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <button id="newPrayer" class="text-[12px] px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-white transition active:scale-95" style="font-size:11px;padding:6px 8px;border-radius:999px;text-align:center;color:#d4a55f;">New Prayer</button>
+                <button id="savePrayer" class="text-[12px] px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-white transition active:scale-95" style="font-size:11px;padding:6px 8px;border-radius:999px;text-align:center;color:#d4a55f;">Save Prayer</button>
+                <select id="loadPrayer" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2 text-[12px] outline-none focus:border-[var(--accent)]/50" style="grid-column:1/-1;font-size:11px;padding:6px 8px;border-radius:999px;color:#d4a55f;"></select>
+                <button id="deletePrayer" class="text-[12px] px-3 py-2 rounded-xl bg-zinc-900 hover:bg-red-900/30 border border-white/10 text-white transition active:scale-95" style="font-size:11px;padding:6px 8px;border-radius:999px;text-align:center;color:#d4a55f;" title="Delete selected prayer">– Delete Prayer</button>
+                <button id="exportPrayer" class="text-[12px] px-3 py-2 rounded-xl bg-[var(--accent)]/15 hover:bg-[var(--accent)]/25 border border-[var(--accent)]/30 text-[#d4a55f] transition active:scale-95" style="font-size:11px;padding:6px 8px;border-radius:999px;text-align:center;color:#d4a55f;">Export Current</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -938,6 +966,8 @@ body { font-family:'Inter', system-ui, -apple-system, sans-serif; -webkit-font-s
           <div class="flex flex-wrap gap-2">
             <button id="chooseFolder" class="px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-[13px] text-white transition">Choose Library Folder</button>
             <button id="rescanFolder" class="hidden px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-[13px] text-white transition">Rescan Folder</button>
+            <button id="importPrayer" class="px-4 py-2 rounded-lg border border-white/10 text-[13px] transition" style="background:var(--accent);color:#000000;font-weight:700;">Import JSON</button>
+            <input type="file" id="importFile" accept=".json,application/json" class="hidden">
             </div>
           <p class="text-[12px] text-zinc-300 mt-2.5 leading-snug">Files stay in your folder. Export now embeds selected audio as backup inside the JSON.</p>
         </div>
@@ -945,23 +975,12 @@ body { font-family:'Inter', system-ui, -apple-system, sans-serif; -webkit-font-s
         <!-- Sub Prayers -->
         <div class="mb-3 flex items-center justify-between">
           <label class="text-[11px] uppercase tracking-widest text-zinc-200 font-semibold">Sub-Prayers</label>
-          <button id="addSub" class="text-[12px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition">+ Add</button>
+          <button id="addSub" class="text-[12px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white transition" style="color:#ffffff;">+ Add</button>
         </div>
         <div id="prayerList" class="space-y-2.5"></div>
 
         <!-- Save / Load -->
         <div class="mt-8 pt-6 border-t border-white/[0.03]">
-          <div class="grid grid-cols-4 gap-2.5">
-            <button id="newPrayer" class="py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-[13px] font-medium text-white transition">New Prayer</button>
-            <button id="savePrayer" class="py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-[13px] font-medium text-white transition">Save Prayer</button>
-            <select id="loadPrayer" class="col-span-1 bg-zinc-900 border border-white/10 rounded-xl px-3 text-[13px] outline-none focus:border-[var(--accent)]/50"></select>
-            <button id="deletePrayer" class="py-2.5 rounded-xl bg-zinc-900 hover:bg-red-900/30 border border-white/10 text-[13px] font-medium text-white transition" title="Delete selected prayer">–</button>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5 mt-2.5">
-            <button id="exportPrayer" class="py-2 rounded-xl bg-[var(--accent)]/15 hover:bg-[var(--accent)]/25 border border-[var(--accent)]/30 text-[12px] font-medium text-[#d4a55f] transition">Export Current</button>
-            <button id="importPrayer" class="py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-[12px] font-medium text-white transition">Import JSON</button>
-            <input type="file" id="importFile" accept=".json,application/json" class="hidden">
-          </div>
           <label class="flex items-center gap-2 mt-2.5 text-[11px] text-zinc-300 select-none"><span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span> Export always includes audio (self-contained JSON)</label>
           <p class="text-[12px] text-zinc-300 mt-3 leading-relaxed">Drag ⋮⋮ to reorder. Active prayer glows gold when playing.</p>
         </div>
@@ -1102,6 +1121,7 @@ body { font-family:'Inter', system-ui, -apple-system, sans-serif; -webkit-font-s
   const embedAudioToggle=$('#embedAudioToggle');
   const themeBtn=$('#themeBtn'), helpBtn=$('#helpBtn'), resizeHandle=$('#resizeHandle');
   const lockBtn=$('#lockBtn');
+  const settingsBtn=$('#settingsBtn'), settingsMenu=$('#settingsMenu');
   const deletePrayer=$('#deletePrayer');
   const refreshBtn=$('#refreshBtn');
   const purgeBtn=$('#purgeBtn');
@@ -1139,6 +1159,7 @@ body { font-family:'Inter', system-ui, -apple-system, sans-serif; -webkit-font-s
   let themeIdx=0;
   let currentCinematicId='jesusRenewal';
   let kenBurnsEnabled = true;
+  let shaderEnabled = true;
   let meccaNight = false;
   const MECCA_DAY = 'themes/mecca_day.webp';
   const MECCA_NIGHT = 'themes/mecca_night.webp';
@@ -1823,14 +1844,14 @@ body { font-family:'Inter', system-ui, -apple-system, sans-serif; -webkit-font-s
       if(t.id==='meccaPromise'){
         bgToUse = meccaNight ? MECCA_NIGHT : MECCA_DAY;
       }
-      cinematicBg.style.backgroundImage = `${t.overlay}, url('${bgToUse}')`;
+      cinematicBg.style.backgroundImage = shaderEnabled ? `${t.overlay}, url('${bgToUse}')` : `url('${bgToUse}')`;
       if(t.saturated) cinematicBg.style.filter = 'brightness(0.92) saturate(1.45) contrast(1.08)';
       else if(t.id==='jesusRenewal') cinematicBg.style.filter = 'brightness(0.92) saturate(1.15) contrast(1.05)';
       else cinematicBg.style.filter = 'brightness(0.88) saturate(1.08)';
       cinematicBg.classList.add('show');
       if(kenBurnsEnabled) cinematicBg.classList.add('kenburns'); else cinematicBg.classList.remove('kenburns');
       cinematicOverlay.style.background = t.overlay;
-      cinematicOverlay.classList.add('show');
+      if(shaderEnabled) cinematicOverlay.classList.add('show'); else cinematicOverlay.classList.remove('show');
       document.body.classList.add('cinematic-active');
       document.documentElement.style.background = t.bgColor;
       document.body.style.background = 'transparent';
@@ -1861,6 +1882,12 @@ body { font-family:'Inter', system-ui, -apple-system, sans-serif; -webkit-font-s
     if(save){ try{ localStorage.setItem('sb2-cinematic-theme', id); }catch{} }
   }
 
+  function applyShaderState(){
+    document.body.classList.toggle('no-shader', !shaderEnabled);
+    const chk = document.getElementById('shaderChk');
+    if(chk) chk.checked = shaderEnabled;
+    if(cinematicBg.classList.contains('show')) applyCinematicTheme(currentCinematicId, false);
+  }
   function toggleMeccaDayNight(){
     meccaNight = !meccaNight;
     try{ localStorage.setItem('sb2-mecca-night', meccaNight ? '1':'0'); }catch{}
@@ -2232,6 +2259,11 @@ body { font-family:'Inter', system-ui, -apple-system, sans-serif; -webkit-font-s
 
   // Ken Burns toggle wiring (delegated after render, also global)
   document.addEventListener('change', (e)=>{
+    if(e.target && e.target.id==='shaderChk'){
+      shaderEnabled = e.target.checked;
+      try{ localStorage.setItem('sb2-shader', shaderEnabled ? '1':'0'); }catch{}
+      applyShaderState();
+    }
     if(e.target && e.target.id==='kenBurnsChk'){
       kenBurnsEnabled = e.target.checked;
       try{ localStorage.setItem('sb2-kenburns', kenBurnsEnabled ? '1':'0'); }catch{}
@@ -2240,12 +2272,25 @@ body { font-family:'Inter', system-ui, -apple-system, sans-serif; -webkit-font-s
       }
     }
   });
+  if(settingsBtn && settingsMenu){
+    settingsBtn.onclick=(e)=>{ e.stopPropagation(); settingsMenu.classList.toggle('hidden'); };
+    document.addEventListener('click', (e)=>{
+      if(!settingsMenu.classList.contains('hidden') && !e.target.closest('#settingsMenu') && !e.target.closest('#settingsBtn')) settingsMenu.classList.add('hidden');
+    });
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='Escape' && !settingsMenu.classList.contains('hidden')) settingsMenu.classList.add('hidden');
+    });
+    lockBtn.addEventListener('click', ()=>{ settingsMenu.classList.add('hidden'); });
+    widgetToggle.addEventListener('click', ()=>{ settingsMenu.classList.add('hidden'); });
+  }
 
   // Init theme from storage (migrate old)
   try{
     const savedCinematic = localStorage.getItem('sb2-cinematic-theme');
     const savedKen = localStorage.getItem('sb2-kenburns');
     const savedMeccaNight = localStorage.getItem('sb2-mecca-night');
+    const savedShader = localStorage.getItem('sb2-shader');
+    if(savedShader!==null) shaderEnabled = savedShader==='1';
     if(savedMeccaNight!==null) meccaNight = savedMeccaNight==='1';
     if(savedKen!==null) kenBurnsEnabled = savedKen==='1';
     if(savedCinematic){
@@ -2256,6 +2301,7 @@ body { font-family:'Inter', system-ui, -apple-system, sans-serif; -webkit-font-s
       applyCinematicTheme('jesusRenewal', false);
     }
     if(localStorage.getItem('sb2-noglow')==='1') document.body.classList.add('no-glow');
+    applyShaderState();
     loadStreak();
   }catch{ applyCinematicTheme('jesusRenewal', false); loadStreak(); }
 
