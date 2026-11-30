@@ -1,5 +1,5 @@
 
-const CACHE = "salvation-beads-v15-borderless-help";
+const CACHE = "salvation-beads-v11-polished";
 const ASSETS = [
   "./",
   "./index.html",
@@ -19,8 +19,7 @@ const ASSETS = [
   "./themes/tropicalBloom.webp",
   "./themes/winterBenediction.webp",
   "./themes/mecca_day.webp",
-  "./themes/mecca_night.webp",
-  "./Help.html"
+  "./themes/mecca_night.webp"
 ];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(()=>self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
